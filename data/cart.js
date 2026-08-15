@@ -17,7 +17,7 @@ if(!cart){
 function saveToStorage(){
     localStorage.setItem('cart',JSON.stringify(cart));
 }
-export function  addToCart(productId){
+export function  addToCart(productId, quantity = 1){
     let matchingitem;
         cart.forEach((cartItem) => {
             if(productId === cartItem.productId){
@@ -25,11 +25,11 @@ export function  addToCart(productId){
             }
         });
         if(matchingitem){
-            matchingitem.quantity+=1;
+            matchingitem.quantity += quantity;
         }else{
             cart.push({
                 productId: productId ,
-                quantity:1 ,
+                quantity: quantity ,
                 deliveryOptionId : '1'
             });
         }
