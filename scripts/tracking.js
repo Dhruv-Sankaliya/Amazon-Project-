@@ -1,6 +1,6 @@
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import {getOrder} from '../data/orders.js';
-import {loadProductsFetch} from '../data/products.js';
+import {loadProductsFetch, getProduct} from '../data/products.js';
 import {cart} from '../data/cart.js';
 
 loadProductsFetch().then(() => {
@@ -32,6 +32,12 @@ function renderTrackingPage(){
   
   if(!matchingProduct){
     document.querySelector('.js-order-tracking').innerHTML = '<p>Product not found. <a href="orders.html">View all orders</a></p>';
+    return;
+  }
+
+  const productDetails = getProduct(productId);
+  if(!productDetails){
+    document.querySelector('.js-order-tracking').innerHTML = '<p>Product details not found. <a href="orders.html">View all orders</a></p>';
     return;
   }
   
@@ -67,12 +73,12 @@ function renderTrackingPage(){
       Arriving on ${dateString}
     </div>
     <div class="product-info">
-      ${matchingProduct.productName}
+      ${productDetails.name}
     </div>
     <div class="product-info">
       Quantity: ${matchingProduct.quantity}
     </div>
-    <img class="product-image" src="${matchingProduct.productImage}">
+    <img class="product-image" src="${productDetails.image}">
     <div class="progress-labels-container">
       <div class="progress-label ${currentStatusLabel === 'Preparing' ? 'current-status' : ''}">
         Preparing

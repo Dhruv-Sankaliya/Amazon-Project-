@@ -18,7 +18,8 @@ function renderOrdersPage(searchText){
     filteredOrders = orders.filter((order) => {
       let matches = false;
       order.products.forEach((product) => {
-        if(product.productName.toLowerCase().includes(search)){
+        const matchingProduct = getProduct(product.productId);
+        if(matchingProduct && matchingProduct.name.toLowerCase().includes(search)){
           matches = true;
         }
       });
@@ -56,37 +57,40 @@ function renderOrdersPage(searchText){
     order.products.forEach((product) => {
       const deliveryTime = dayjs(product.estimatedDeliveryTime);
       const deliveryDateString = deliveryTime.format('MMMM D');
+      const matchingProduct = getProduct(product.productId);
 
-      productsListHTML += `
-        <div class="product-image-container">
-          <img src="${product.productImage}">
-        </div>
+      if (matchingProduct) {
+        productsListHTML += `
+          <div class="product-image-container">
+            <img src="${matchingProduct.image}">
+          </div>
 
-        <div class="product-details">
-          <div class="product-name">
-            ${product.productName}
-          </div>
-          <div class="product-delivery-date">
-            Arriving on: ${deliveryDateString}
-          </div>
-          <div class="product-quantity">
-            Quantity: ${product.quantity}
-          </div>
-          <button class="buy-again-button button-primary js-buy-again-button"
-            data-product-id="${product.productId}">
-            <img class="buy-again-icon" src="images/icons/buy-again.png">
-            <span class="buy-again-message">Buy it again</span>
-          </button>
-        </div>
-
-        <div class="product-actions">
-          <a href="tracking.html?orderId=${order.id}&productId=${product.productId}">
-            <button class="track-package-button button-secondary">
-              Track package
+          <div class="product-details">
+            <div class="product-name">
+              ${matchingProduct.name}
+            </div>
+            <div class="product-delivery-date">
+              Arriving on: ${deliveryDateString}
+            </div>
+            <div class="product-quantity">
+              Quantity: ${product.quantity}
+            </div>
+            <button class="buy-again-button button-primary js-buy-again-button"
+              data-product-id="${product.productId}">
+              <img class="buy-again-icon" src="images/icons/buy-again.png">
+              <span class="buy-again-message">Buy it again</span>
             </button>
-          </a>
-        </div>
-      `;
+          </div>
+
+          <div class="product-actions">
+            <a href="tracking.html?orderId=${order.id}&productId=${product.productId}">
+              <button class="track-package-button button-secondary">
+                Track package
+              </button>
+            </a>
+          </div>
+        `;
+      }
     });
 
     const totalDollars = order.totalCostCents
