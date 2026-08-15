@@ -92,13 +92,8 @@ export function renderPaymentSummary(){
 
           const order = await response.json();
           addOrder(order);
-          clearCart();
-          window.location.href = 'orders.html';
         } catch(error) {
           // If backend is unavailable, create order locally
-          const {addOrder: addLocalOrder} = await import('../../data/orders.js');
-          const {clearCart: clearLocalCart} = await import('../../data/cart.js');
-          
           const order = {
             id: generateOrderId(),
             orderTime: new Date().toISOString(),
@@ -117,9 +112,9 @@ export function renderPaymentSummary(){
               };
             })
           };
-          addLocalOrder(order);
-          clearLocalCart();
-          window.location.href = 'orders.html';
+          addOrder(order);
         }
+        clearCart();
+        window.location.href = 'orders.html';
       });
 }

@@ -133,23 +133,16 @@ function renderProductsGrid(searchText){
 
     // Initialize cart quantity on page load
     updateCartQuantity();
-
-    // Search bar functionality
-    const searchBar = document.querySelector('.js-search-bar');
-    const searchButton = document.querySelector('.js-search-button');
-
-    if(searchButton){
-        searchButton.addEventListener('click', () => {
-            const searchText = searchBar.value;
-            renderProductsGrid(searchText);
-        });
-    }
-
-    if(searchBar){
-        searchBar.addEventListener('keydown', (event) => {
-            if(event.key === 'Enter'){
-                renderProductsGrid(searchBar.value);
-            }
-        });
-    }
 }
+
+// Search bar functionality (outside renderProductsGrid to avoid duplicate listeners)
+document.querySelector('.js-search-button').addEventListener('click', () => {
+    const searchText = document.querySelector('.js-search-bar').value;
+    renderProductsGrid(searchText);
+});
+
+document.querySelector('.js-search-bar').addEventListener('keydown', (event) => {
+    if(event.key === 'Enter'){
+        renderProductsGrid(document.querySelector('.js-search-bar').value);
+    }
+});
